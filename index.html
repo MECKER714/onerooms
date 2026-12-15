@@ -68,7 +68,18 @@ input,select{width:100%;background:#fff9;border:1px solid #999;border-radius:14p
 #toast{position:absolute;bottom:104px;left:50%;transform:translateX(-50%);background:#151b30ed;color:white;padding:12px 18px;white-space:nowrap;font-size:14px;border-radius:18px;pointer-events:none;z-index:4}
 #toast:empty{display:none}
 @media(max-width:369px){main{padding-inline:16px}h1{font-size:24px;line-height:35px}.choice{font-size:13px}.rec h2{font-size:16px}.rec p{font-size:13px}.photo{background-size:cover}.plan p{font-size:12px}.post{padding:15px}.group{padding-inline:10px}}
-.task{padding:12px 15px;min-height:98px}.tryPage .choice{min-height:44px}.mini{position:absolute;mix-blend-mode:multiply}.mini img,.detailPage img{width:100%;display:block}.rec img{flex:none}.communityPage .post{padding:16px 19px}.suggestPage .card p{margin-top:6px}.suggestPage button.card{padding:14px 18px}.photo{background-size:cover}.fog{background-size:cover}.scan{background-image:var(--scanning)}.inputPage>button.card{font-size:15px;color:#4a4a4a;min-height:142px;padding:14px 17px}.inputPage>button.card .blue{color:var(--blue)}.homePage .start{display:block}.plan{display:block}.plan.selected{padding-top:9px}.plan p{margin-top:11px}.comparePage .plan:first-of-type{margin-top:10px}.layoutPage .rec p{font-size:14px}.shopPage .product{display:grid;align-items:center}.shopPage .push{margin-bottom:12px}.post h2 .row{gap:0}.scanPage .row{align-items:baseline}.inputPage .entry{padding:18px 19px}.conditionsPage .group h2{margin:0}.conditionsPage .group{min-height:132px}.conditionsPage .selected{min-height:104px;padding-top:16px}.conditionsPage .selected h2{margin-top:10px}.pin{padding:0}.photo .pin:only-child{pointer-events:none}.communityPage .push{margin-bottom:22px}.flow .card.rec{display:flex}.start b{display:flex}.homePage{gap:16px} .post h2 .row{font-size:17px}.post .blue{flex:none}.inputPage .entry:focus-within{border-color:#1d4ed8}.inputPage textarea:focus{outline:0}.start{letter-spacing:0}.step{min-width:0}main::-webkit-scrollbar{display:none}.card h3{overflow-wrap:anywhere}.conditionsPage .group strong{white-space:nowrap}@media(max-width:360px){.btn.start{font-size:13px}.rec div{margin-left:-7%}.rec img{width:44%}.choice{padding:2px}.conditionsPage .group{min-height:125px}.inputPage .entry{margin-top:20px}}</style></head><body><div id="app"></div>
+.task{padding:12px 15px;min-height:98px}.tryPage .choice{min-height:44px}.mini{position:absolute;mix-blend-mode:multiply}.mini img,.detailPage img{width:100%;display:block}.rec img{flex:none}.communityPage .post{padding:16px 19px}.suggestPage .card p{margin-top:6px}.suggestPage button.card{padding:14px 18px}.photo{background-size:cover}.fog{background-size:cover}.scan{background-image:var(--scanning)}.inputPage>button.card{font-size:15px;color:#4a4a4a;min-height:142px;padding:14px 17px}.inputPage>button.card .blue{color:var(--blue)}.homePage .start{display:block}.plan{display:block}.plan.selected{padding-top:9px}.plan p{margin-top:11px}.comparePage .plan:first-of-type{margin-top:10px}.layoutPage .rec p{font-size:14px}.shopPage .product{display:grid;align-items:center}.shopPage .push{margin-bottom:12px}.post h2 .row{gap:0}.scanPage .row{align-items:baseline}.inputPage .entry{padding:18px 19px}.conditionsPage .group h2{margin:0}.conditionsPage .group{min-height:132px}.conditionsPage .selected{min-height:104px;padding-top:16px}.conditionsPage .selected h2{margin-top:10px}.pin{padding:0}.photo .pin:only-child{pointer-events:none}.communityPage .push{margin-bottom:22px}.flow .card.rec{display:flex}.start b{display:flex}.homePage{gap:16px} .post h2 .row{font-size:17px}.post .blue{flex:none}.inputPage .entry:focus-within{border-color:#1d4ed8}.inputPage textarea:focus{outline:0}.start{letter-spacing:0}.step{min-width:0}main::-webkit-scrollbar{display:none}.card h3{overflow-wrap:anywhere}.conditionsPage .group strong{white-space:nowrap}@media(max-width:360px){.btn.start{font-size:13px}.rec div{margin-left:-7%}.rec img{width:44%}.choice{padding:2px}.conditionsPage .group{min-height:125px}.inputPage .entry{margin-top:20px}}
+.readyPage .guide{margin:18px 0 32px;line-height:23px}
+.readyPage .sensor{width:100%;padding:0;aspect-ratio:346/266;border:0;box-shadow:inset 0 0 0 1px #f8f8f6f0,var(--shadow)}
+.sensor svg{width:100%;height:100%;stroke:none}
+.readyPage .note{margin-top:28px;line-height:25px}
+main.countdownPage{gap:0;padding-top:72px}
+.countdownPage h1{font-size:clamp(21px,6.41vw,25px);line-height:44px}
+.countdownPage p{margin-top:22px;line-height:26px}
+.countdownPage .clock{margin:97px auto 0;display:grid;place-items:center;border-radius:50%;height:140px;width:140px;padding:0;font-size:56px;line-height:1;color:var(--blue);font-weight:700;border-color:var(--blue)}
+@media(max-height:710px){.readyPage .guide{margin:10px 0 16px}.readyPage .note{margin-top:14px}main.countdownPage{padding-top:40px}.countdownPage .clock{margin-top:55px}}
+@media(max-width:360px){.readyPage p,.countdownPage p{font-size:14px}.readyPage .guide br{display:none}}
+</style></head><body><div id="app"></div>
 <script>
 'use strict';
 const app=document.getElementById('app');
@@ -103,6 +114,7 @@ function toast(s){clearTimeout(alertTimer);const el=document.querySelector('#toa
 function save(s){try{localStorage.setItem(key,JSON.stringify(db));toast(s)}catch{toast('현재 화면에서만 저장돼요')}}
 function go(next,replace=false){if(!replace)stack.push(page);page=next;render()}
 function back(){go(stack.pop()||'home',true)}
+const sensorGuide="<div class=\"card sensor\"><svg viewBox=\"0 0 346 266\" role=\"img\" aria-label=\"iPhone Pro 후면의 큰 원 세 개는 카메라 렌즈이고, 오른쪽 렌즈 아래 작은 원은 LiDAR 센서입니다.\">\n<rect x=\"22.5\" y=\"49.5\" width=\"163\" height=\"167\" rx=\"26\" fill=\"#dce3f3\" stroke=\"#bcc9e5\"/>\n<g transform=\"translate(61 87)\"><circle r=\"26\" fill=\"#93a4c7\"/><circle r=\"23\" fill=\"#26334d\"/><circle r=\"17\" fill=\"#111d33\"/><circle r=\"10\" fill=\"#293e65\"/><circle cx=\"-4\" cy=\"-4\" r=\"3\" fill=\"#a4bff4\"/></g><g transform=\"translate(61 169)\"><circle r=\"26\" fill=\"#93a4c7\"/><circle r=\"23\" fill=\"#26334d\"/><circle r=\"17\" fill=\"#111d33\"/><circle r=\"10\" fill=\"#293e65\"/><circle cx=\"-4\" cy=\"-4\" r=\"3\" fill=\"#a4bff4\"/></g><g transform=\"translate(131 127)\"><circle r=\"26\" fill=\"#93a4c7\"/><circle r=\"23\" fill=\"#26334d\"/><circle r=\"17\" fill=\"#111d33\"/><circle r=\"10\" fill=\"#293e65\"/><circle cx=\"-4\" cy=\"-4\" r=\"3\" fill=\"#a4bff4\"/></g>\n<g fill=\"#1d4ed8\"><circle cx=\"131\" cy=\"179\" r=\"11\"/><circle cx=\"131\" cy=\"179\" r=\"8\" fill=\"#283955\"/><path d=\"M157 127.5H203M142 179.5H203\" stroke=\"#1d4ed8\" stroke-width=\"1\"/><circle cx=\"203\" cy=\"127\" r=\"3\"/><circle cx=\"203\" cy=\"179\" r=\"3\"/><g font-size=\"14\" font-weight=\"700\"><text x=\"214\" y=\"132\">카메라 렌즈</text><text x=\"214\" y=\"184\">LiDAR 센서</text></g></g></svg></div>";
 function render(same=false){
 clearInterval(timer);
 const old=same?document.querySelector('main')?.scrollTop:0;
@@ -120,8 +132,18 @@ switch(page){
 case 'home':
 body='<h1 style="font-size:30px;line-height:36px;margin:3px 0 6px">오늘의 내 공간</h1><div class="photo fog" role="img" aria-label="햇살이 드는 원룸"></div>'+btn('ready','<b class="row">내 방 스캔하기'+icon(6)+'</b>방을 스캔한 뒤, 하고 싶은 활동을 골라요.','btn primary start');break;
 case 'ready':
-body=title('공간 스캔을 준비해 주세요')+'<div class="photo fog"></div>'+card('<strong>스캔 전 확인</strong><h2>카메라와 LiDAR 센서를<br>깨끗하게 닦아주세요.</h2><p>예시 사진으로 공간 스캔을 체험해요. 카메라를 켜거나 사진을 전송하지 않아요.</p>')+'<p id="count" aria-live="polite">3초 뒤에 공간 스캔이 시작돼요.</p>';
-foot=primary('scan','바로 시작하기');let count=3;timer=setInterval(()=>{if(!--count)go('scan',true);else document.querySelector('#count').textContent=count+'초 뒤에 공간 스캔이 시작돼요.'},1000);break;
+step=1;label='공간 스캔 준비';
+body=title('카메라와 LiDAR 센서를<br>닦아주세요')+'<p class="guide">iPhone Pro 뒷면의 카메라 렌즈와 LiDAR 센서를<br>부드러운 천으로 가볍게 닦아주세요.</p>'+sensorGuide+'<p class="note">준비를 마치면 3초 뒤에 예시 스캔이 시작돼요.</p>';
+foot=primary('countdown','닦았어요 · 스캔 준비 완료');break;
+case 'countdown':{
+let count=3;
+body='<h1 aria-live="polite"><span id="seconds">3</span>초 뒤에 공간 스캔이 시작돼요</h1><p>침대와 주변 바닥이 함께 보이도록 비춰주세요.</p><div class="card clock" aria-hidden="true">3</div>';
+foot=primary('back','준비 화면으로');
+timer=setInterval(()=>{
+ if(--count===0)return go('scan',true);
+ document.querySelector('#seconds').textContent=count;
+ document.querySelector('.clock').textContent=count;
+},1000);break}
 case 'scan':
 percent=0;body='<h1 style="margin:6px 0 18px">공간 스캔 중</h1><div class="photo scan"></div>'+row('<h3 id="status">방의 윤곽을 확인하고 있어요</h3>','<strong style="font-size:20px" id="percent">0%</strong>')+'<div class="meter"><i style="width:0"></i></div><p>휴대폰을 천천히 움직여 방 안을 비춰주세요.</p>';
 timer=setInterval(()=>{percent+=5;if(percent>100)return go('input',true);document.querySelector('#percent').textContent=percent+'%';document.querySelector('.meter i').style.width=percent+'%';document.querySelector('#status').textContent=percent===100?'스캔을 마쳤어요':percent>=65?'가구 사이의 통로를 확인하고 있어요':percent>=20?'침대와 선반을 확인하고 있어요':'방의 윤곽을 확인하고 있어요'},220);break;
@@ -175,7 +197,7 @@ const button=e.target.closest('button');if(!button||button.disabled)return;
 const x=button.dataset.a,i=Number(x.slice(-1));
 if(x==='back')return back();
 if(x==='ready'){d=initial();stack=page==='home'?[]:['home']}
-if(x==='scan')return go('scan',true);
+if(x==='countdown')return go('countdown');
 if(x==='fill'){d.text=example;return render(true)}
 if(x==='suggest'){d.act=[4,1,2,3,0].find(i=>acts[i][8].test(d.text))??0;d.time=d.place=''}
 if(x.startsWith('act')){d.act=i;d.place='';return render(true)}
