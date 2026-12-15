@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e4e9f6"><title>원룸즈 · 오늘의 내 공간</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--blue:#1d4ed8;--ink:#121212;--gray:#4a4a4a;--shadow:0 2px 9px #12121212;--light:#f8f8f6}
+body{margin:0;display:grid;place-items:center;height:100vh;height:100dvh;background:#eef0f5;font:15px/1.5 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);letter-spacing:-.35px;word-break:keep-all}
+#app{position:relative;width:min(100vw,390px);height:min(100vh,844px);height:min(100dvh,844px);background:linear-gradient(101deg,#f8f8f6 6.4%,#c2cff563 48.8%,#f8f8f6 86.4%),#f8f8f6;overflow:hidden;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+@media(min-width:480px){#app{border-radius:26px;box-shadow:0 10px 48px #24325520}}
+button,input,textarea,select{font:inherit;letter-spacing:inherit;color:inherit;border:none;background:none;padding:0}
+button{cursor:pointer;touch-action:manipulation;transition:filter .14s}
+button:active{filter:brightness(.9)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+header{display:flex;align-items:center;flex:none;height:60px;padding:0 22px;font-size:16px;font-weight:700}
+header button{display:grid;place-items:center;width:44px;height:44px;margin-left:-10px;margin-right:8px}
+header button[data-a="day"]{margin-left:auto;margin-right:-7px}
+header.home{font-size:17px;padding-top:6px}
+svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+main{overflow:auto;scrollbar-width:none;flex:1;min-height:0;padding:28px 22px 14px;display:flex;flex-direction:column;gap:16px;overscroll-behavior:contain}
+main>*{flex:none}main.flow{padding-top:4px;gap:0}
+h1,h2,h3,p{margin:0}
+h1{font-size:28px;line-height:40px;letter-spacing:-1px}
+h2{font-size:18px;line-height:26px}h3{font-size:16px}
+p{color:var(--gray);line-height:1.5;overflow-wrap:anywhere}
+small,.hint{font-size:13px;color:var(--gray)}
+.blue,strong{color:var(--blue);font-weight:700}
+.card,.photo,nav,.product{display:block;position:relative;border-radius:20px;box-shadow:var(--shadow);overflow:hidden;text-align:left}
+.card,nav{border:1px solid #f8f8f6f0;background:#f8f8f6ab;backdrop-filter:blur(8px)}
+.card{padding:19px}.card p{margin-top:12px;font-size:14px}
+.card h2{margin-top:13px}.card h2:first-child{margin-top:0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.btn,.choice{border-radius:16px;min-height:50px;width:100%;background:#f8f8f6;border:1px solid #777;font-size:16px;font-weight:bold;padding:6px}
+.primary{background:var(--blue);color:white;border:none}
+button:disabled{background:#eaeaea;color:var(--gray);cursor:default}
+footer{padding:15px 22px max(16px,env(safe-area-inset-bottom));border-top:1px solid #eaeaea;flex:none}
+nav{margin:0 14px max(20px,env(safe-area-inset-bottom));height:62px;flex:none;background:#f8f8f6d4;padding:3px;display:flex;gap:2px}
+nav button{flex:1;display:grid;place-content:center;justify-items:center;gap:3px;font-size:12px;color:#4a4a4a;border-radius:16px}
+nav .on,.choice.on{background:#c2cff5;color:#173da8;font-weight:700}
+nav svg{width:17px;height:17px}
+.photo{height:224px;background:var(--room) center 69%/103% auto no-repeat}
+.fog{height:218px;background:var(--home) center 54%/cover;border:1px solid #f8f8f6}
+.fog:before,.scan:before{content:"";position:absolute;inset:0;background:#f8f8f6ab;backdrop-filter:blur(2.5px)}
+.scan{height:336px;background:var(--home) center/cover;border:1px solid #f8f8f6}
+.scan:before{background:linear-gradient(#f8f8f6ab,#929291ab);backdrop-filter:blur(3px);mask-image:linear-gradient(black 48%,transparent)}
+.start{margin-top:9px;padding:13px 16px;text-align:left;height:93px;color:#f8f8f6;font-weight:400;font-size:14px}
+.start b{font-size:19px;margin-bottom:7px}
+.steps{display:flex;height:21px;align-items:center;gap:4px;font-size:11px;color:var(--gray);margin-bottom:15px}
+.steps span{width:68px}.steps i{width:11%;height:3px;background:#eaeaea;border-radius:5px}.steps i.on,.meter i{background:var(--blue)}.steps strong{margin-left:auto;margin-right:14px;font-size:12px}
+.meter{background:#eaeaea;height:9px;border-radius:9px;overflow:hidden}.meter i{display:block;height:100%;border-radius:9px;transition:width .2s}
+.entry{margin:28px 0 40px;height:210px;border-color:#777;font-size:14px}
+textarea{display:block;width:100%;height:104px;margin:18px 0 3px;font-size:16px;resize:none;line-height:24px}
+textarea::placeholder{color:#4a4a4a}.entry small{display:block;text-align:right}
+.choices{display:flex;gap:7px;margin-top:22px}.choice{font-size:14px;min-height:48px;color:#454545;padding:4px}
+.choice.on,.selected{border-color:var(--blue)}
+.group{margin-top:20px;padding:17px 15px 19px}.group strong{font-size:13px;margin-right:3px}
+.pin{position:absolute;width:21px;height:21px;display:grid;place-items:center;background:#f8f8f6;box-shadow:0 2px 5px #0005;border:1px solid white;border-radius:50%;font-size:10px;font-weight:700;transform:translate(-50%,-50%)}
+.pin:after{content:'';position:absolute;inset:-11px}.pin.on{background:var(--blue);color:white}
+.plan{padding:10px 14px;margin-top:10px;min-height:82px;font-size:14px}
+.plan.selected{min-height:196px}.plan b{display:block;margin-top:3px}.plan p{font-size:13px;margin-top:13px;display:flex;gap:10px}.plan p b{min-width:52px;margin:0}
+.product{background:white;height:352px;margin-top:12px;padding:0;width:100%}
+.product img{display:block;width:100%}
+.product div{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#999);min-height:113px;padding:17px 20px}
+.product p{margin-top:12px}.product h2{font-size:21px}
+.rec{margin:16px 0 18px;height:162px;display:flex;align-items:center;padding:0;background:linear-gradient(90deg,#e8e8e8,white);border:none}
+.rec img{width:46%;mix-blend-mode:multiply}.rec div{margin-left:-5%;flex:1}
+.post{min-height:188px;font-size:14px}.post h2{font-size:17px}.post p{margin-top:14px;max-width:270px}
+.push{margin-top:auto;margin-bottom:12px}
+input,select{width:100%;background:#fff9;border:1px solid #999;border-radius:14px;padding:12px;font-size:16px}
+#toast{position:absolute;bottom:104px;left:50%;transform:translateX(-50%);background:#151b30ed;color:white;padding:12px 18px;white-space:nowrap;font-size:14px;border-radius:18px;pointer-events:none;z-index:4}
+#toast:empty{display:none}
+@media(max-width:369px){main{padding-inline:16px}h1{font-size:24px;line-height:35px}.choice{font-size:13px}.rec h2{font-size:16px}.rec p{font-size:13px}.photo{background-size:cover}.plan p{font-size:12px}.post{padding:15px}.group{padding-inline:10px}}
+.task{padding:12px 15px;min-height:98px}.tryPage .choice{min-height:44px}.mini{position:absolute;mix-blend-mode:multiply}.mini img,.detailPage img{width:100%;display:block}.rec img{flex:none}.communityPage .post{padding:16px 19px}.suggestPage .card p{margin-top:6px}.suggestPage button.card{padding:14px 18px}.photo{background-size:cover}.fog{background-size:cover}.scan{background-image:var(--scanning)}.inputPage>button.card{font-size:15px;color:#4a4a4a;min-height:142px;padding:14px 17px}.inputPage>button.card .blue{color:var(--blue)}.homePage .start{display:block}.plan{display:block}.plan.selected{padding-top:9px}.plan p{margin-top:11px}.comparePage .plan:first-of-type{margin-top:10px}.layoutPage .rec p{font-size:14px}.shopPage .product{display:grid;align-items:center}.shopPage .push{margin-bottom:12px}.post h2 .row{gap:0}.scanPage .row{align-items:baseline}.inputPage .entry{padding:18px 19px}.conditionsPage .group h2{margin:0}.conditionsPage .group{min-height:132px}.conditionsPage .selected{min-height:104px;padding-top:16px}.conditionsPage .selected h2{margin-top:10px}.pin{padding:0}.photo .pin:only-child{pointer-events:none}.communityPage .push{margin-bottom:22px}.flow .card.rec{display:flex}.start b{display:flex}.homePage{gap:16px} .post h2 .row{font-size:17px}.post .blue{flex:none}.inputPage .entry:focus-within{border-color:#1d4ed8}.inputPage textarea:focus{outline:0}.start{letter-spacing:0}.step{min-width:0}main::-webkit-scrollbar{display:none}.card h3{overflow-wrap:anywhere}.conditionsPage .group strong{white-space:nowrap}@media(max-width:360px){.btn.start{font-size:13px}.rec div{margin-left:-7%}.rec img{width:44%}.choice{padding:2px}.conditionsPage .group{min-height:125px}.inputPage .entry{margin-top:20px}}</style></head><body><div id="app"></div>
+<script>
+'use strict';
+const app=document.getElementById('app');
+const pics=['./assets/home.jpg','./assets/comparison.jpg','./assets/table.jpg','./assets/scan.jpg','./assets/layout.jpg','./assets/review.jpg'];
+app.style.setProperty('--home','url('+pics[0]+')');
+app.style.setProperty('--room','url('+pics[1]+')');
+app.style.setProperty('--scanning','url('+pics[3]+')');
+const paths=['M3 10L12 3L21 10V20H14V14H10V20H3Z','M4 4H20V16H10L4 21ZM7 8H17M7 12H13','M4 10H20V21H4ZM3 10L5 3H19L21 10M10 21V14H14V21','M5 3H19V21L12 16L5 21Z','M5 21V18A7 7 0 0 1 19 18V21M16 8A4 4 0 1 1 8 8A4 4 0 1 1 16 8','M14 5L9 12L14 19','M3 12H20M13 5L20 12L13 19','M10 5L15 12L10 19'];
+const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>';
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const btn=(a,t,c='btn',off=false,aria='')=>'<button type="button" data-a="'+a+'" class="'+c+'" '+(off?'disabled ':'')+(aria?'aria-label="'+aria+'"':'')+'>'+t+'</button>';
+const primary=(a,t,off)=>btn(a,t,'btn primary',off);
+const row=(x,y)=>'<div class="row">'+x+y+'</div>';
+const card=(x,c='')=>'<div class="card '+c+'">'+x+'</div>';
+const title=t=>'<h1>'+t+'</h1>';
+const tabs=['home','community','shop','day','profile'];
+const posts=[
+['달빛책장  ·  침대 옆 선반','잠들기 전, 책이 손에 닿는 자리','책을 선반 한가운데 놓으니 누워서 손이 닿지 않았어요. 침대 쪽 끝으로 책 한 권만 옮긴 뒤에는 불을 끄기 전에 한 장씩 읽게 됐어요.','선반 끝에서 책이 떨어지지 않도록 손바닥 너비만큼 안쪽에 두었어요.'],
+['작은작업실  ·  책상과 수납','작업 중인 물건을 트레이째 정리해요','저녁 작업이 끝나면 쓰던 도구를 트레이째 밀어 넣어요. 다음 날 그대로 꺼내 쓸 수 있고 책상은 식사할 자리로 돌아와요.','자주 쓰는 도구는 위쪽 트레이에, 가끔 쓰는 재료는 아래쪽에 모아 두었어요.']];
+const acts=[
+['책 읽기','독서','책을 읽고','책 한 권','책을 침대 옆에 두고 한 장만 읽어보세요','노트북을 한쪽으로 옮기고<br>읽던 책을 펼쳐보세요','책을 펼칠 자리가 충분했나요?','책을 펼칠 때만 상판을 더하고,<br>읽던 책은 트레이에 보관해요.',/독서|책|읽|휴대폰|스마트폰/],
+['일기 쓰기','기록','일기를 쓰고','노트와 펜','작은 노트를 꺼내 오늘의 한 줄을 적어보세요','책상 한쪽에 노트를 펼치고 오늘을 기록해요','편하게 글을 쓸 수 있었나요?','노트와 펜을 같은 트레이에 모아 두세요.',/일기|기록|글|다이어리/],
+['집중하기','집중','집중하고','작업 도구','창가에 필요한 도구만 놓고 시작해요','책상에서 쓰지 않는 물건을 트레이로 옮겨보세요','집중할 공간이 충분했나요?','하던 작업은 그대로 트레이에 보관해요.',/공부|작업|업무|과제|집중|노트북/],
+['음악 감상','감상','음악을 듣고','헤드폰','침대 옆에 헤드폰을 두고 한 곡을 들어보세요','책상 위 스피커 앞을 비우고 음악을 틀어보세요','편안하게 들을 수 있었나요?','이어폰과 충전선을 한곳에 정리해요.',/노래|음악|듣|감상/],
+['스트레칭','운동','몸을 풀고','매트','침대 옆 바닥을 비우고 가볍게 몸을 풀어요','의자를 책상 아래 넣고 양팔을 펼쳐보세요','몸을 움직일 공간이 넉넉했나요?','소도구를 트레이에 넣어 바닥을 비워요.',/운동|요가|스트레칭|몸|헬스/]];
+const example='잠들기 전에 침대에서 휴대폰을 오래 봐요.\n화면을 덜 보고 조용히 쉬고 싶어요.';
+const initial=()=>({text:'',act:0,time:'',place:'',plan:0,feel:'',reason:'',pos:0});
+let d=initial(),db={saved:[],logs:[],name:'',position:null},page='home',stack=[],timer,alertTimer,post=0,percent=0;
+const key='onerooms.web.1';
+try{Object.assign(db,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
+function toast(s){clearTimeout(alertTimer);const el=document.querySelector('#toast');el.textContent=s;alertTimer=setTimeout(()=>el.textContent='',2000)}
+function save(s){try{localStorage.setItem(key,JSON.stringify(db));toast(s)}catch{toast('현재 화면에서만 저장돼요')}}
+function go(next,replace=false){if(!replace)stack.push(page);page=next;render()}
+function back(){go(stack.pop()||'home',true)}
+function render(same=false){
+clearInterval(timer);
+const old=same?document.querySelector('main')?.scrollTop:0;
+let body='',foot='',step=0,label='',nav=tabs.includes(page),simple=page==='home';
+const a=acts[d.act],b=d.plan,letter=b?'B':'A',read=d.act===0;
+const summary=[d.time,d.place+' '+a[0]].filter(Boolean).join(', ');
+const table='<img src="'+pics[2]+'" alt="모듈형 수납 테이블">';
+const photo=(i=4,h=224,content='')=>'<div class="photo" role="group" aria-label="침대와 책상이 있는 방" style="height:'+h+'px;background-image:url('+pics[i]+');background-size:cover">'+content+'</div>';
+const pin=i=>btn('plan'+i,i?'B':'A','pin'+(b===i?' on':''),false,(i?'B':'A')+'안 선택').replace('data-a','style="left:'+(i?80:22)+'%;top:'+(i?30:79)+'%" data-a');
+const link=(text,action)=>btn(action,row('<b>'+text+'</b>',icon(7)),'card');
+const story=i=>btn('post'+i,'<strong>'+posts[i][0]+'</strong><h2>'+row(posts[i][1],'<span class="blue">'+icon(7)+'</span>')+'</h2><p>'+posts[i][2]+'</p>','card post');
+const opt=(k,arr)=>arr.map((x,i)=>btn(k+':'+i,(d[k]===x?'✓  ':'')+x,'choice'+(d[k]===x?' on':''))).join('');
+const group=(k,name,arr)=>card(row('<h2>'+name+'</h2>',d[k]?'<strong>✓ 선택 완료</strong>':'')+'<div class="choices">'+opt(k,arr)+'</div>','group');
+switch(page){
+case 'home':
+body='<h1 style="font-size:30px;line-height:36px;margin:3px 0 6px">오늘의 내 공간</h1><div class="photo fog" role="img" aria-label="햇살이 드는 원룸"></div>'+btn('ready','<b class="row">내 방 스캔하기'+icon(6)+'</b>방을 스캔한 뒤, 하고 싶은 활동을 골라요.','btn primary start');break;
+case 'ready':
+body=title('공간 스캔을 준비해 주세요')+'<div class="photo fog"></div>'+card('<strong>스캔 전 확인</strong><h2>카메라와 LiDAR 센서를<br>깨끗하게 닦아주세요.</h2><p>예시 사진으로 공간 스캔을 체험해요. 카메라를 켜거나 사진을 전송하지 않아요.</p>')+'<p id="count" aria-live="polite">3초 뒤에 공간 스캔이 시작돼요.</p>';
+foot=primary('scan','바로 시작하기');let count=3;timer=setInterval(()=>{if(!--count)go('scan',true);else document.querySelector('#count').textContent=count+'초 뒤에 공간 스캔이 시작돼요.'},1000);break;
+case 'scan':
+percent=0;body='<h1 style="margin:6px 0 18px">공간 스캔 중</h1><div class="photo scan"></div>'+row('<h3 id="status">방의 윤곽을 확인하고 있어요</h3>','<strong style="font-size:20px" id="percent">0%</strong>')+'<div class="meter"><i style="width:0"></i></div><p>휴대폰을 천천히 움직여 방 안을 비춰주세요.</p>';
+timer=setInterval(()=>{percent+=5;if(percent>100)return go('input',true);document.querySelector('#percent').textContent=percent+'%';document.querySelector('.meter i').style.width=percent+'%';document.querySelector('#status').textContent=percent===100?'스캔을 마쳤어요':percent>=65?'가구 사이의 통로를 확인하고 있어요':percent>=20?'침대와 선반을 확인하고 있어요':'방의 윤곽을 확인하고 있어요'},220);break;
+case 'input':
+step=2;label='활동 입력';body=title('집에서 어떤 시간을<br>보내고 싶나요?')+'<p style="margin-top:18px">하고 싶은 일이나 평소 자주 하는 행동을 적어주세요.</p>'+card('<label for="daily" class="blue">나의 일상</label><textarea maxlength="200" id="daily" placeholder="요즘 집에서 어떻게 지내는지&#10;편하게 적어주세요.">'+esc(d.text)+'</textarea><small id="counter">'+d.text.length+' / 200</small>','entry')+'<h2 style="margin-bottom:16px">이렇게 적어보세요</h2>'+btn('fill',example.replace('\n','<br>')+'<div class="blue" style="margin-top:38px">이 문장으로 채우기</div>','card');
+foot=primary('suggest','AI 활동 추천받기',!d.text.trim());break;
+case 'suggest':
+step=2;label='활동 추천';body=title('이런 활동은 어떠세요?')+'<p style="margin:12px 0 18px">입력한 문장의 키워드로 추천해요. 원하는 활동을 선택해 주세요.</p>'+card('<p style="margin:0">'+esc(d.text)+'</p>')+'<div style="display:grid;gap:10px;margin-top:18px">'+acts.map((x,i)=>btn('act'+i,row('<h3>'+x[0]+'</h3>',i===d.act?'<strong>✓ 선택됨</strong>':'○')+'<p>'+x[4]+'</p>','card'+(i===d.act?' selected':''))).join('')+'</div>';foot=primary('conditions','활동 조건 선택하기');break;
+case 'conditions':
+step=3;label='활동 조건';body=title('어떤 때 '+a[2]+' 싶나요?')+'<p style="margin:10px 0 11px">선택한 항목을 다시 누르면 해제돼요.</p>'+group('time','언제',times)+group('place','어디에서',places())+'<div style="margin-top:36px">'+card('<strong style="font-size:14px">내가 원하는 '+a[1]+' 시간과 장소</strong><h2 style="font-size:21px">'+(d.time&&d.place?summary:'시간과 장소를 골라주세요')+'</h2>','selected')+'</div>';foot=primary('layout','내 공간에 맞는 배치 보기',!d.time||!d.place);break;
+case 'layout':
+step=4;label='공간 배치';body='<h1 style="font-size:26px;line-height:38px">내 방에 맞는 배치를<br>확인해 보세요</h1><p style="margin:4px 0 15px;font-size:14px">붙박이장 고정 · 침대 옆 통로 비워두기</p>'+photo()+btn('detail',table+'<div><h2>모듈형 수납 테이블</h2><p>'+a[7]+'</p></div>','card rec')+btn('detail','추천 가구 상품 보기')+'<div style="height:12px"></div>'+btn('compare','기존 가구로 A·B안 비교하기');foot=primary('place','제품을 내 방에 배치해 보기');break;
+case 'compare':{
+step=4;label='방법 비교';
+const near=d.place==='창가에서'?'창가':d.place==='책상에서'?'책상 옆':'침대 옆';
+const plans=read?[[near+' 선반에 두기',near==='침대 옆'?'누워서 바로 집기':'가까이 두고 꺼내기',near==='침대 옆'?'누운 자리에서 바로 책을 집을 수 있어요.':'가까운 곳에서 책을 바로 꺼낼 수 있어요.','선반 위에 책 한 권 놓을 자리를 비워주세요.','큰 책을 펼쳐 읽기에는 자리가 좁아요.'],['책상 한쪽에서 읽기','책을 넓게 펼치기','큰 책도 펼쳐 놓고 읽을 수 있어요.','노트북을 한쪽으로 옮겨주세요.','작업할 때는 책을 다시 치워야 해요.']]:[[d.act===2?'창가에서 집중하기':near+'에서 시작하기','가까이 두고 바로 시작하기','준비하는 시간을 줄일 수 있어요.',a[3]+' 둘 자리를 비워주세요.','넓은 공간은 쓰기 어려워요.'],['책상 주변 비우기','활동 공간 넓히기','움직일 공간이 넓어져요.','사용하지 않는 도구를 정리해요.','끝나면 원래대로 정리해야 해요.']];
+body='<h1 style="font-size:26px;margin-bottom:11px">'+(read?'책을 어디에 두면 '+(d.time==='잠들기 전'?'자기 전에':d.time)+'<br>더 자주 읽게 될까요?':a[0]+', 어디에서 시작하면<br>가장 편할까요?')+'</h1>'+photo(1,211,pin(0)+pin(1))+'<b class="hint" style="margin-top:10px;font-size:12px">공간 조건  ·  붙박이장 고정  ·  통로 확보</b>'+plans.map((p,i)=>btn('plan'+i,row('<h3>'+('AB'[i])+'　'+p[0]+'</h3>',b===i?'<span class="blue" style="font-size:12px">✓ 선택됨</span>':'○')+'<b>'+p[1]+'</b>'+(i===b?'<small style="font-size:12px;font-weight:bold">내가 고른 조건  ·  '+d.place+' '+a[1]+'</small>'+['좋은 점','바꿀 점','감수할 점'].map((k,j)=>'<p><b>'+k+'</b>'+p[j+2]+'</p>').join(''):''),'card plan'+(i===b?' selected':''))).join('');
+foot=primary('try',letter+'안 해보기');break}
+case 'try':
+step=5;label='실천과 기록';body='<h1 style="font-size:26px;margin-bottom:24px">한 가지 바꿔볼까요?</h1>'+card('<strong style="font-size:12px">오늘 해볼 일  ·  '+letter+'안</strong><h2 style="margin-top:4px;line-height:24px">'+(read&&!b&&d.place!=='침대에서'?d.place+' 손 닿는 곳에 책을 놓아보세요':a[4+b])+'</h2>','task')+'<div style="height:17px"></div>'+photo(5,220,'<span class="pin on" style="left:'+(b?80:22)+'%;top:'+(b?30:79)+'%">'+letter+'</span>')+'<h3 style="margin:21px 0 16px;font-size:17px">'+(read&&!b?'책이 손에 잘 닿았나요?':a[6])+'</h3><div class="choices" style="margin:0;max-width:279px;gap:9px">'+opt('feel',feelings)+'</div>'+(d.feel===feelings[1]?'<h3 style="margin:12px 0 6px;font-size:17px">가장 불편했던 점을 골라주세요</h3><div style="display:grid;gap:6px">'+opt('reason',reasons())+'</div>':d.feel?'<p style="margin-top:18px">내 하루에 오늘의 배치를 남겨보세요.</p>':'');
+const missing=d.feel===feelings[1]&&!d.reason;
+foot=primary('record',missing?'불편한 점을 골라주세요':'내 하루에 기록하기',!d.feel||missing);break;
+case 'community':
+body=title('커뮤니티')+'<p style="font-size:16px;margin:-4px 0 18px">우리 집에서 해본 작은 변화</p>'+story(0)+'<div style="height:0;margin:-6px"></div>'+story(1)+btn('saved','내가 저장한 글','btn push');break;
+case 'post':
+body=title(posts[post][1])+'<strong>'+posts[post][0]+'</strong>'+photo()+card('<p style="font-size:16px;margin:0">'+posts[post][2]+'</p><p>'+posts[post][3]+'</p>');foot=primary('savepost',db.saved.includes(post)?'저장 해제하기':'글 저장하기');break;
+case 'saved':
+body=title('내가 저장한 글')+(db.saved.length?db.saved.map(story).join(''):card('아직 저장한 글이 없어요.'))+btn('community','커뮤니티 둘러보기');break;
+case 'shop':
+body=title('가구 스토어')+btn('detail',table+'<div><h2 class="row">모듈형 수납 테이블<span class="blue">'+icon(7)+'</span></h2><p>확장 상판과 하단 트레이를 한 자리에</p></div>','product')+'<h3 style="margin:26px 0 0 2px;font-size:17px">기본 구성</h3><p style="font-size:16px;margin:-4px 0 0 2px">본체  ·  확장 상판  ·  수납 트레이</p>'+btn('detail','상품 자세히 보기','btn primary push');break;
+case 'detail':
+body=title('모듈형 수납 테이블')+'<div class="card" style="background:white;padding:0">'+table+'</div>'+card('<strong>01　상판 확장</strong><p>기존 책상 옆으로 당겨 작업할 자리를 넓혀 보세요.</p>')+card('<strong>02　트레이 수납</strong><p>작업을 마치면 쓰던 도구를 트레이째 본체 아래에 넣어요.</p>');foot=primary('place','제품을 내 방에 배치해 보기');break;
+case 'place':
+body=title('어디에 두면 좋을까요?')+'<p>원하는 자리를 눌러 배치를 비교해 보세요.</p>'+photo(4,270,'<div class="mini" style="'+['left:4%;bottom:2%;width:38%','right:5%;bottom:14%;width:31%','left:37%;bottom:28%;width:23%'][d.pos]+'">'+table+'</div>')+'<div class="choices">'+zones.map((z,i)=>btn('pos'+i,(i===d.pos?'✓ ':'')+z,'choice'+(i===d.pos?' on':''))).join('')+'</div>'+card('<h3>'+zones[d.pos]+'</h3><p>'+['자주 꺼내는 책을 가까이 두기 좋아요.','기존 책상 옆으로 상판을 이어 쓸 수 있어요.','자연광이 드는 곳에서 작업할 수 있어요.'][d.pos]+'</p>')+'<small>예시 사진을 이용한 배치 미리보기예요. 실제 크기와 다를 수 있어요.</small>';foot=primary('keep','내 하루에 배치 저장하기');break;
+case 'day':
+body=title('내 하루')+link('내가 저장한 글  ·  '+db.saved.length,'saved')+(db.position!==null?link('수납 테이블  ·  '+zones[db.position],'reopen'):'')+'<h2>실천 기록</h2>'+(db.logs.length?db.logs.map((x,i)=>btn('log'+i,'<strong>'+esc(x.date)+'  ·  '+('AB'[x.plan])+'안</strong><h2>'+esc(x.time+', '+x.place+' '+acts[x.act][0])+'</h2><p>'+esc(x.feel+(x.reason?'  ·  '+x.reason:''))+'</p><p class="blue">배치 다시 보기 ›</p>','card')).join(''):card('아직 기록이 없어요.<p>배치를 시도하고 어땠는지 남겨보세요.</p>'))+primary('ready','새 활동 시작하기');break;
+case 'profile':
+body=title('프로필')+card('<strong>이 기기의 프로필</strong><h2>'+esc(db.name||'원룸즈 사용자')+'</h2><p>활동 기록과 저장한 글은 이 브라우저에만 보관돼요.</p>')+'<label for="name">닉네임</label><input id="name" maxlength="20" placeholder="닉네임을 입력하세요" value="'+esc(db.name)+'">'+primary('nickname','닉네임 저장하기')+link('내 하루  ·  '+db.logs.length+'개 기록','day')+link('내가 저장한 글','saved');break;
+}
+const head='<header class="'+(simple?'home':'')+'">'+(simple?'':btn('back',icon(5),'',false,'뒤로가기'))+'<span>원룸즈</span>'+(step?btn('day',icon(3),'',false,'내 하루'):'')+'</header>';
+const progress=step?'<div class="steps"><span>'+label+'</span>'+Array.from({length:5},(_,i)=>'<i class="'+(i<step?'on':'')+'"></i>').join('')+'<strong>'+step+' / 5</strong></div>':'';
+app.innerHTML=head+'<main class="'+(step?'flow ':'')+page+'Page">'+progress+body+'</main>'+(foot?'<footer>'+foot+'</footer>':'')+(nav?'<nav aria-label="주 메뉴">'+tabs.map((t,i)=>btn(t,icon(i)+['홈','커뮤니티','스토어','내 하루','프로필'][i],page===t?'on':'')).join('')+'</nav>':'')+'<div role="status" id="toast"></div>';
+document.querySelector('main').scrollTop=old||0;
+}
+const times=['아침에','낮에','잠들기 전'],zones=['침대 옆','책상 옆','창가'],feelings=['잘 맞아요','불편해요'];
+const places=()=>d.act===4?['창가에서','책상 옆에서','침대 옆에서']:['창가에서','책상에서','침대에서'];
+const reasons=()=>[d.plan?'책상에 자리가 없어요':'손이 잘 닿지 않아요','자리가 불편해요'];
+app.addEventListener('input',e=>{if(e.target.id==='daily'){d.text=e.target.value;document.querySelector('#counter').textContent=d.text.length+' / 200';document.querySelector('footer button').disabled=!d.text.trim()}});
+app.addEventListener('click',e=>{
+const button=e.target.closest('button');if(!button||button.disabled)return;
+const x=button.dataset.a,i=Number(x.slice(-1));
+if(x==='back')return back();
+if(x==='ready'){d=initial();stack=page==='home'?[]:['home']}
+if(x==='scan')return go('scan',true);
+if(x==='fill'){d.text=example;return render(true)}
+if(x==='suggest'){d.act=[4,1,2,3,0].find(i=>acts[i][8].test(d.text))??0;d.time=d.place=''}
+if(x.startsWith('act')){d.act=i;d.place='';return render(true)}
+if(x.includes(':')){let k=x.split(':')[0],v={time:times,place:places(),feel:feelings,reason:reasons()}[k][i];d[k]=d[k]===v?'':v;if(k==='feel')d.reason='';render(true);if(k==='feel'&&d.feel===feelings[1])document.querySelector('main').lastChild.scrollIntoView({block:'nearest'});return}
+if(x.startsWith('plan')){d.plan=i;return render(true)}
+if(x==='layout'){d.plan=d.place.startsWith('책상')?1:0}
+if(x==='try'){d.feel=d.reason=''}
+if(x==='record'){db.logs.unshift({...d,text:'',date:new Date().toLocaleDateString('ko-KR')});stack=['home'];go('day',true);return save('오늘의 실천을 기록했어요')}
+if(x.startsWith('log')){d={...db.logs[Number(x.slice(3))]};return go('compare')}
+if(x==='savepost'){let on=db.saved.includes(post);db.saved=on?db.saved.filter(y=>y!==post):[post,...db.saved];render(true);return save(on?'저장을 해제했어요':'글을 저장했어요')}
+if(x.startsWith('post')){post=i;return go('post')}
+if(x.startsWith('pos')){d.pos=i;return render(true)}
+if(x==='keep'){db.position=d.pos;go('day');return save('배치를 저장했어요')}
+if(x==='reopen'){d.pos=db.position;return go('place')}
+if(x==='nickname'){db.name=document.querySelector('#name').value.trim();render();return save('프로필을 저장했어요')}
+if(x==='home'){stack=[];return go('home',true)}
+if(x!==page)go(x);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&page!=='home')back()});
+render();
+</script></body></html>
